@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register — CraveHouse Restaurant</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: url('https://i.pinimg.com/originals/67/32/85/673285d26ddf666d693eb8c8e1e88f8f.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 10px;
+      width: 320px;
+    }
+    h2 {
+      text-align: center;
+      color: rgba(11, 11, 0, 0.922);
+      margin-bottom: 20px;
+      font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      font-size: 32px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: 1px solid #0e0802;
+      font-size: 15px;
+    }
+    input:focus {
+      border-color: #8d6e63;
+      outline: none;
+      box-shadow: 0 0 6px rgba(141,110,99,0.7);
+    }
+    button {
+      background: linear-gradient(135deg, #6f4e37, #3e2723);
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #4e342e, #2c1e1a);
+      transform: scale(1.05);
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: -8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🍽️ CraveHouse </h2>
+    <input type="text" id="name" placeholder="Full Name">
+    <div id="nameErr" class="error"></div>
+    <input type="text" id="email" placeholder="Gmail Address">
+    <div id="emailErr" class="error"></div>
+    <input type="password" id="password" placeholder="Password">
+    <div id="passErr" class="error"></div>
+    <input type="text" id="phone" placeholder="Phone Number">
+    <div id="phoneErr" class="error"></div>
+    <button onclick="register()">Sign Up</button>
+    <p style="text-align: center;">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    function register() {
+      let name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      document.getElementById('nameErr').innerText = '';
+      document.getElementById('emailErr').innerText = '';
+      document.getElementById('passErr').innerText = '';
+      document.getElementById('phoneErr').innerText = '';
+
+      let valid = true;
+
+      const namePattern = /^[A-Za-z ]+$/;
+      const mailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      const passPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%?&])[A-Za-z\d@$!%?&]{8,}$/;
+      const phonePattern = /^[0-9]{10}$/;
+
+      if (!name || !namePattern.test(name)) {
+        document.getElementById('nameErr').innerText = !name ? 'Name is required.' : 'Name must only include letters and spaces.';
+        valid = false;
+      }
+      if (!email || !mailPattern.test(email)) {
+        document.getElementById('emailErr').innerText = !email ? 'Gmail is required.' : 'Enter a valid Gmail address.';
+        valid = false;
+      }
+      if (!password || !passPattern.test(password)) {
+        document.getElementById('passErr').innerText = !password ? 'Password is required.' : 'Must be 8+ chars, uppercase, lowercase, number & special char.';
+        valid = false;
+      }
+      if (!phone || !phonePattern.test(phone)) {
+        document.getElementById('phoneErr').innerText = !phone ? 'Phone number is required.' : 'Phone number must be 10 digits.';
+        valid = false;
+      }
+
+      if (valid) {
+        const user = { name, email, password, phone };
+        localStorage.setItem('user', JSON.stringify(user));
+        alert('Signup successful! Redirecting to login.');
+        window.location.href = 'login.html';
+      }
+    }
+  </script>
+</body>
+</html>

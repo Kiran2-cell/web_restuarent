@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logout — CraveHouse Restaurant</title>
+</head>
+<body>
+  <script>
+    localStorage.removeItem('loggedIn');
+    // optionally keep “user” for future auto login, or remove it too if desired
+    alert('You have been logged out.');
+    window.location.href = 'login.html';
+  </script>
+</body>
+</html>

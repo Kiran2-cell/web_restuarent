@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile — BB Restaurant</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fdf3e7;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header, nav, footer {
+      padding: 20px;
+    }
+    header {
+      background: linear-gradient(135deg, #6f4e37, #3e2723);
+      color: white;
+      text-align: center;
+    }
+    nav {
+      background: #d7ccc8;
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #3e2723;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      flex: 1;
+      padding: 40px;
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 5px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #0e0802;
+      border-radius: 5px;
+    }
+    button {
+      padding: 12px;
+      width: 100%;
+      background: linear-gradient(135deg, #6f4e37, #3e2723);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #4e342e, #2c1e1a);
+    }
+    footer {
+      background: #d7ccc8;
+      color: #3e2723;
+      text-align: center;
+      padding: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Your Profile</h1></header>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="order.html">Place Order</a>
+    <a href="reservations.html">Reservations</a>
+     <a href="fackpayment.html">Payment</a>
+    <a href="logout.html">Logout</a>
+  </nav>
+  <main>
+    <div class="field">
+      <label>Name</label>
+      <input type="text" id="name">
+    </div>
+    <div class="field">
+      <label>Email</label>
+      <input type="text" id="email" disabled>
+    </div>
+    <div class="field">
+      <label>Phone</label>
+      <input type="text" id="phone">
+    </div>
+    <button onclick="updateProfile()">Save Changes</button>
+  </main>
+  <footer>&copy; 2025 CraveHouse Restaurant</footer>
+
+  <script>
+    if (localStorage.getItem('loggedIn') !== 'true') {
+      alert('Please login first.');
+      window.location.href = 'login.html';
+    }
+
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (user) {
+      document.getElementById('name').value = user.name;
+      document.getElementById('email').value = user.email;
+      document.getElementById('phone').value = user.phone;
+    }
+
+    function updateProfile() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      if (!name || !phone) {
+        alert('Name and phone cannot be empty.');
+        return;
+      }
+      const newUser = { name, email: user.email, password: user.password, phone };
+      localStorage.setItem('user', JSON.stringify(newUser));
+      alert('Profile updated.');
+      window.location.href = 'home.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Make a Reservation — CraveHouse Restaurant</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fdf3e7;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: linear-gradient(135deg, #6f4e37, #3e2723);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background: #d7ccc8;
+      display: flex;
+      justify-content: center;
+    }
+    nav a {
+      margin: 0 15px;
+      color: #3e2723;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    .form-container h2 {
+      margin-bottom: 20px;
+      color: #6f4e37;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #0e0802;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .form-group input:focus {
+      border-color: #8d6e63;
+      outline: none;
+      box-shadow: 0 0 6px rgba(141,110,99,0.7);
+    }
+    .form-group .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      font-size: 16px;
+      background: linear-gradient(135deg, #6f4e37, #3e2723);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: linear-gradient(135deg, #4e342e, #2c1e1a);
+    }
+    footer {
+      background: #d7ccc8;
+      color: #3e2723;
+      text-align: center;
+      padding: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CraveHouse Restaurant</h1>
+  </header>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="order.html">Order</a>
+    <a href="profile.html">Profile</a>
+    <a href="logout.html">Logout</a>
+  </nav>
+  <main>
+    <div class="form-container">
+      <h2>Reserve a Table</h2>
+
+      <div class="form-group">
+        <label for="resDate">Date</label>
+        <input type="date" id="resDate" />
+        <div id="dateErr" class="error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="resTime">Time</label>
+        <input type="time" id="resTime" />
+        <div id="timeErr" class="error"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="resPeople">Number of People</label>
+        <input type="number" id="resPeople" placeholder="e.g. 2, 4, 6" min="1" />
+        <div id="peopleErr" class="error"></div>
+      </div>
+
+      <button onclick="reserve()">Reserve Now</button>
+    </div>
+  </main>
+  <footer>
+    &copy; 2025 CraveHouse Restaurant. All rights reserved.
+  </footer>
+
+  <script>
+    function reserve() {
+      // Clear old errors
+      document.getElementById('dateErr').innerText = '';
+      document.getElementById('timeErr').innerText = '';
+      document.getElementById('peopleErr').innerText = '';
+
+      const date = document.getElementById('resDate').value;
+      const time = document.getElementById('resTime').value;
+      const people = document.getElementById('resPeople').value;
+
+      let valid = true;
+
+      if (!date) {
+        document.getElementById('dateErr').innerText = 'Please select a date.';
+        valid = false;
+      }
+      if (!time) {
+        document.getElementById('timeErr').innerText = 'Please select a time.';
+        valid = false;
+      }
+      if (!people || people < 1) {
+        document.getElementById('peopleErr').innerText = 'Enter number of people (minimum 1).';
+        valid = false;
+      }
+
+      if (!valid) {
+        return;
+      }
+
+      // Save reservation (for demo, using localStorage)
+      const reservation = {
+        date,
+        time,
+        people: parseInt(people),
+        timestamp: new Date().toISOString()
+      };
+      localStorage.setItem('reservation', JSON.stringify(reservation));
+
+      alert(`Reservation confirmed for ${people} people on ${date} at ${time}.`);
+      // You could redirect or reset form
+      // window.location.href = 'home.html';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Menu — CraveHouse Restaurant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: #333;
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?fit=crop&w=1350&q=80') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .overlay-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.85);
+      z-index: 0;
+    }
+    header, nav, footer { position: relative; z-index: 1; padding: 20px; }
+    header { background: rgba(0,0,0,0.6); color: #fff; text-align: center; }
+    nav {
+      background: rgba(255,255,255,0.9);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      margin: 5px 15px;
+      color: #3e2723;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      transition: background 0.3s;
+    }
+    nav a:hover { background: #d7ccc8; border-radius: 5px; }
+    main {
+      position: static;
+      z-index: 1;
+      flex: 1;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .menu-item {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: row;
+      text-align: center;
+    }
+    .menu-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    .menu-item img { width: 100%; height: 180px; object-fit: cover; }
+    .menu-item .info { padding: 10px; display: flex; flex-direction: column; align-items: center; }
+    .menu-item .info h3 { margin-bottom: 10px; color: #6f4e37; }
+    .menu-item .info p.desc { margin-bottom: 15px; color: #666; text-align: center; }
+    .menu-item .info .price { font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; color: #3e2723; }
+    .menu-item .info button {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #6f4e37, #3e2723);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .menu-item .info button:hover {
+      background: linear-gradient(135deg, #4e342e, #2c1e1a);
+    }
+    footer {
+      background: rgba(255,255,255,0.9);
+      color: #3e2723;    
+      text-align: center;
+      padding: 15px 0;
+      position: relative;
+      z-index: 1;
+    }
+    @media (max-width: 900px) { .menu-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .menu-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="overlay-bg"></div>
+
+  <header><h1>Our Menu</h1></header>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="order.html">Place Order</a>
+    <a href="reservations.html">Reservations</a>
+    <a href="profile.html">Profile</a>
+    <a href="logout.html">Logout</a>
+  </nav>
+
+  <main id="menuList">
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <footer>
+    &copy; 2025 CraveHouse Restaurant. All rights reserved.
+  </footer>
+
+  <script>
+    const menuData = [
+      {id:1, name:'Margherita Pizza', desc:'Classic cheese & tomato made with fresh basil.', price:499, img:'images1/images.jpeg'},
+      {id:2, name:'Pepperoni Pizza', desc:'Loaded with pepperoni, mozzarella & tomato sauce.', price:599, img:'images1/Pepperoni-Pizza.webp'},
+      {id:3, name:'Veggie Pasta', desc:'Pasta tossed with seasonal vegetables and light sauce.', price:399, img:'images1/images (2).jpg'},
+      {id:4, name:'Chocolate Brownie', desc:'Warm brownie served with vanilla ice cream.', price:249, img:'images1/download (1).jpeg'},
+      {id:5, name:'Caesar Salad', desc:'Crisp lettuce, parmesan & croutons with creamy dressing.', price:299, img:'images1/caesar-salad.jpg'},
+      {id:6, name:'Grilled Sandwich', desc:'Toasted bread with fresh veggies and cheese.', price:199, img:'images1/Veg_Grilled_sandwich.avif'}
+    ];
+
+    const menuGrid = document.getElementById('menuGrid');
+
+    menuData.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'menu-item';
+      card.innerHTML = `
+        <img src="${item.img}" alt="${item.name}">
+        <div class="info">
+          <h3>${item.name}</h3>
+          <p class="desc">${item.desc}</p>
+          <div class="price">₹${item.price}</div>
+          <button onclick="addToOrder(${item.id})">Add to Order</button>
+        </div>
+      `;
+      menuGrid.appendChild(card);
+    });
+
+    function addToOrder(itemId) {
+      let order = JSON.parse(localStorage.getItem('order') || "[]");
+      const itm = menuData.find(i => i.id === itemId);
+      if(itm) {
+        order.push(itm);
+        localStorage.setItem('order', JSON.stringify(order));
+        alert(`${itm.name} added to your order.`);
+      }
+    }
+  </script>
+</body>
+</html>

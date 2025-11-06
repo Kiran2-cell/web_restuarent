@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BB Restaurant — Home</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 80vh;
+      overflow: hidden;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+    }
+    .hero .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .hero .overlay h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+    .hero .overlay p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+    }
+    .hero .overlay a.btn {
+      display: inline-block;
+      padding: 15px 30px;
+      font-size: 1.1rem;
+      background: rgba(255,255,255,0.85);
+      color: #333;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .hero .overlay a.btn:hover {
+      background: #fff;
+      transform: scale(1.05);
+    }
+
+    nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    nav .logo {
+      font-size: 1.8rem;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+      text-decoration: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 30px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #f7c259;
+    }
+
+    section {
+      padding: 60px 20px;
+      background: #fdf3e7;
+      color: #333;
+      text-align: center;
+    }
+    section h2 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      color: #6f4e37;
+    }
+    section p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .menu-item {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+    .menu-item:hover {
+      transform: translateY(-5px);
+    }
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .menu-item .info {
+      padding: 20px;
+      color: #333;
+    }
+    .menu-item .info h3 {
+      margin-bottom: 10px;
+      color: #6f4e37;
+    }
+    .menu-item .info p {
+      margin-bottom: 15px;
+      color: #555;
+    }
+    .menu-item .info span {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      background: #3e2723;
+      color: #fdf3e7;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .highlight {
+  color: #f3a201;   /* golden highlight */
+  font-weight: bold;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.4);
+}
+
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <img src="https://i.pinimg.com/originals/67/32/85/673285d26ddf666d693eb8c8e1e88f8f.jpg" alt="Restaurant hero banner">
+    <div class="overlay">
+
+      <h1>
+  Welcome to <span class="highlight">CraveHouse</span> Restaurant
+</h1>
+
+      <p>Serving you premium food since 2025. Book online or walk in to taste our specialties.</p>
+      <a class="btn" href="reservations.html">Reserve a Table</a>
+    </div>
+    <nav>
+      <a class="logo" href="home.html">CraveHouse Restaurant</a>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="order.html">Order</a></li>
+        <li><a href="reservations.html">Reservations</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        
+
+      </ul>
+    </nav>
+  </div>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>At CraveHouse Restaurant, we believe food is more than just nourishment. We craft each dish with passion, fresh ingredients, and a dash of love. Come experience flavors that tell a story.</p>
+  </section>
+
+  <section id="menu-preview">
+    <h2>Our Popular Dishes</h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img src="C:\Users\bkira\OneDrive\Desktop\jsprojectk\images1\images.jpeg" alt="Dish">
+        <div class="info">
+          <h3>Margherita Pizza</h3>
+          <p>Classic cheese, tomato & basil.</p>
+          <span>₹ 499</span>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="images1/Pepperoni-Pizza.webp" alt="Dish">
+        <div class="info">
+          <h3>Pepperoni Pizza</h3>
+          <p>Pepperoni & melted cheese burst.</p>
+          <span>₹ 599</span>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="C:\Users\bkira\OneDrive\Desktop\jsprojectk\images1\images (2).jpg" alt="Dish">
+        <div class="info">
+          <h3>Vegetable Pasta</h3>
+          <p>Seasonal veggies & creamy sauce.</p>
+          <span>₹ 399</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; kiran1016@gmail 2025 
+      
+    CraveHouse Restaurant.
+  </footer>
+</body>
+</html>

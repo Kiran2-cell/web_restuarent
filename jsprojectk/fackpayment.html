@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake Payment — CraveHouse</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fdf3e7;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; margin: 0;
+    }
+    .card {
+      background: white; padding: 24px;
+      border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      text-align: center; width: 360px;
+    }
+    h1 { margin-bottom: 16px; color: #6f4e37; }
+    .payment-option {
+      border: 1px solid #eee; padding: 12px;
+      border-radius: 8px; margin-bottom: 20px; text-align: left;
+    }
+    .btn {
+      padding: 12px 20px; border: none;
+      border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .btn-primary { background: #2563eb; color: white; margin-right: 10px; }
+    .btn-ghost { background: transparent; border: 1px solid #ddd; }
+    .success { display: none; color: green; margin-top: 16px; }
+    .order-id {
+      font-family: monospace; background: #f1f5f9;
+      padding: 6px 10px; border-radius: 6px; display: inline-block; margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="paymentCard">
+    <h1>Choose Payment</h1>
+    <div class="payment-option">
+      <input type="radio" id="fakepay" name="payment" checked>
+      <label for="fakepay"><strong>QuickPay (Demo)</strong><br>
+        <span style="color:#666;font-size:13px;">No real money — demo only</span></label>
+    </div>
+    <button class="btn btn-primary" id="payBtn">Pay ₹<span id="totalAmt">0</span></button>
+    <button class="btn btn-ghost" onclick="goBack()">Back to Order</button>
+  </div>
+
+  <div class="card success" id="successCard">
+    <h1>Order Placed ✅</h1>
+    <p>Thank you! Your demo order is placed.</p>
+    <div class="order-id" id="orderId">#000000</div>
+    <button class="btn btn-primary" onclick="goHome()">Close</button>
+  </div>
+
+  <script>
+    // get order total
+    let order = JSON.parse(localStorage.getItem('order') || "[]");
+    let total = order.reduce((sum, item) => sum + item.price, 0);
+    document.getElementById('totalAmt').innerText = total;
+
+    const payBtn = document.getElementById('payBtn');
+    const paymentCard = document.getElementById('paymentCard');
+    const successCard = document.getElementById('successCard');
+    const orderIdEl = document.getElementById('orderId');
+
+    payBtn.addEventListener('click', () => {
+      paymentCard.style.display = 'none';
+      successCard.style.display = 'block';
+
+      const id = 'DP' + Date.now().toString().slice(-6);
+      orderIdEl.textContent = '#' + id;
+
+      // clear order AFTER payment
+      localStorage.removeItem('order');
+      console.log('Demo order placed:', {orderId: id, amount: total});
+    });
+
+    function goHome() {
+      window.location.href = 'home.html';
+    }
+    function goBack() {
+      window.location.href = 'order.html';
+    }
+  </script>
+</body>
+</html>
